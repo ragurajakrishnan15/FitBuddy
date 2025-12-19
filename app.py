@@ -33,11 +33,16 @@ def get_db_connection():
             host=os.getenv('DB_HOST', 'localhost'),
             user=os.getenv('DB_USER', 'root'),
             password=os.getenv('DB_PASSWORD', '1234'),
-            database=os.getenv('DB_NAME', 'fitness_app')
+            database=os.getenv('DB_NAME', 'fitness_app'),
+            connection_timeout=10,
+            autocommit=True
         )
         return db
     except mysql.connector.Error as err:
         logger.error(f"Database connection error: {err}")
+        return None
+    except Exception as e:
+        logger.error(f"Unexpected database error: {e}")
         return None
 
 # Secure password hashing using werkzeug
@@ -57,9 +62,16 @@ def home():
     # Check if user is logged in and show appropriate content
     if 'user_id' in session:
         logger.info(f"User logged in: {session.get('username')} (ID: {session.get('user_id')})")
-        return render_template('index.html', logged_in=True, username=session['username'])
-    logger.info("No user logged in, showing landing page")
-    return render_template('index.html', logged_in=False)
+        response = app.make_response(render_template('index.html', logged_in=True, username=session['username']))
+    else:
+        logger.info("No user logged in, showing landing page")
+        response = app.make_response(render_template('index.html', logged_in=False))
+    
+    # Disable caching
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -259,6 +271,11 @@ def health_check():
         'streamlit_apps': list(streamlit_runner.processes.keys()),
         'session_active': 'user_id' in session
     })
+
+# Favicon route
+@app.route('/favicon.ico')
+def favicon():
+    return '', 204
 
 # Debug route (remove in production)
 @app.route('/debug')

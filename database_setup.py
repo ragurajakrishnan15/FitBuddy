@@ -8,13 +8,19 @@ from werkzeug.security import generate_password_hash
 load_dotenv()
 
 def create_database_and_tables():
+    print("Starting database setup...")
+    print(f"DB_HOST: {os.getenv('DB_HOST', 'localhost')}")
+    print(f"DB_USER: {os.getenv('DB_USER', 'root')}")
     try:
         # Connect to MySQL server (without specifying database)
+        print("Attempting to connect to MySQL...")
         connection = mysql.connector.connect(
             host=os.getenv('DB_HOST', 'localhost'),
             user=os.getenv('DB_USER', 'root'),
-            password=os.getenv('DB_PASSWORD', '1234')
+            password=os.getenv('DB_PASSWORD', '1234'),
+            connection_timeout=10
         )
+        print("Connected to MySQL successfully!")
         
         cursor = connection.cursor()
         
@@ -55,7 +61,11 @@ def create_database_and_tables():
         print("Database setup completed successfully!")
         
     except Error as e:
-        print(f"Error: {e}")
+        print(f"MySQL Error: {e}")
+    except Exception as e:
+        print(f"Unexpected Error: {e}")
+        import traceback
+        traceback.print_exc()
 
 if __name__ == "__main__":
     create_database_and_tables()

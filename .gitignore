@@ -40,6 +40,11 @@ env/
 *.log
 app.log
 
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
 # Database
 *.db
 *.sqlite

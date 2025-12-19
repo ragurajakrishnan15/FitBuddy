@@ -3,10 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fitness App</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>FitMind - Your AI-Powered Fitness Companion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='2.0') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Your existing styles plus these new ones */
+        /* Dashboard styles for logged-in users */
         .dashboard-section {
             max-width: 1200px;
             margin: 2rem auto;
@@ -149,18 +155,167 @@
             }
         </script>
     {% else %}
-        <!-- Your existing landing page content for non-logged-in users -->
-        <div class="container">
-            <h1>Welcome to Fitness App</h1>
-            <p>Your personal fitness companion</p>
-            
-            <div class="auth-buttons">
-                <a href="{{ url_for('login') }}" class="btn">Login</a>
-                <a href="{{ url_for('register') }}" class="btn">Register</a>
+        <!-- Landing page for non-logged-in users -->
+        <header>
+            <div class="logo">🏋️ FitMind</div>
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="register-btn">Get Started Free</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Transform Your Fitness Journey with AI</h1>
+                <p>Personalized training, injury prevention, and mental wellness - all powered by cutting-edge neuroscience</p>
+                <div class="buttons">
+                    <a href="{{ url_for('register') }}" class="btn-primary">Start Your Free Journey</a>
+                    <a href="#features" class="btn-secondary">Explore Features</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Injury Prevention Rate</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">4.9★</span>
+                        <span class="stat-label">User Rating</span>
+                    </div>
+                </div>
             </div>
+        </section>
+
+        <section id="features" class="features">
+            <h2>Unlock Your Full Potential</h2>
+            <p class="section-subtitle">Five powerful AI-driven tools designed to revolutionize your fitness experience</p>
             
-            <!-- Add your existing landing page content here -->
-        </div>
+            <div class="features-grid">
+                <div class="feature-row">
+                    <a href="{{ url_for('register') }}" class="feature-box">
+                        <div class="feature-icon">🏥</div>
+                        <h3>Injury Risk Prediction</h3>
+                        <p>Advanced AI analyzes your workout patterns, form, and recovery to predict and prevent injuries before they happen. Stay safe, train smart.</p>
+                        <span class="feature-tag">Preventive Care</span>
+                    </a>
+                    
+                    <a href="{{ url_for('register') }}" class="feature-box">
+                        <div class="feature-icon">🧠</div>
+                        <h3>Mind-Muscle Connection</h3>
+                        <p>Neuroscience-backed techniques to enhance your muscle activation and workout effectiveness through improved mental focus.</p>
+                        <span class="feature-tag">Neural Training</span>
+                    </a>
+                </div>
+
+                <div class="feature-row">
+                    <a href="{{ url_for('register') }}" class="feature-box">
+                        <div class="feature-icon">💪</div>
+                        <h3>Recovery Readiness Score</h3>
+                        <p>Real-time assessment of your body's recovery state using sleep, HRV, and stress data to optimize your training schedule.</p>
+                        <span class="feature-tag">Performance Optimization</span>
+                    </a>
+                    
+                    <a href="{{ url_for('register') }}" class="feature-box">
+                        <div class="feature-icon">🍎</div>
+                        <h3>Emotional Eating Companion</h3>
+                        <p>Compassionate AI support to build healthier relationships with food through mindfulness and behavioral insights.</p>
+                        <span class="feature-tag">Mental Wellness</span>
+                    </a>
+                </div>
+
+                <div class="feature-row">
+                    <a href="{{ url_for('register') }}" class="feature-box full-width">
+                        <div class="feature-icon">🎯</div>
+                        <h3>NeuroResponse Trainer</h3>
+                        <p>Train your neural pathways for faster reaction times, better coordination, and enhanced athletic performance through gamified exercises.</p>
+                        <span class="feature-tag">Cognitive Enhancement</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works">
+            <h2>How FitMind Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Sign Up Free</h3>
+                    <p>Create your account in seconds. No credit card required.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Complete Your Profile</h3>
+                    <p>Share your fitness goals, current level, and health information.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get AI Insights</h3>
+                    <p>Receive personalized recommendations and training plans.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Track & Improve</h3>
+                    <p>Monitor your progress and adapt your routine for maximum results.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+            <h2>What Our Users Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"The injury prediction feature saved me from a major shoulder injury. This app knows my body better than I do!"</p>
+                    <div class="testimonial-author">
+                        <strong>Sarah M.</strong>
+                        <span>CrossFit Athlete</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Mind-muscle connection training helped me break through my plateau. I'm lifting heavier and feeling stronger."</p>
+                    <div class="testimonial-author">
+                        <strong>James L.</strong>
+                        <span>Powerlifter</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Finally, an app that understands the emotional side of fitness. The eating companion is life-changing."</p>
+                    <div class="testimonial-author">
+                        <strong>Emma R.</strong>
+                        <span>Marathon Runner</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Ready to Transform Your Fitness?</h2>
+            <p>Join thousands of athletes who are training smarter, recovering better, and achieving more.</p>
+            <a href="{{ url_for('register') }}" class="btn-primary cta-button">Start Your Free Journey Today</a>
+            <p class="cta-note">No credit card required • Free forever • Cancel anytime</p>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">🏋️ FitMind</div>
+                <div class="footer-links">
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}">Sign Up</a>
+                </div>
+                <p>&copy; 2025 FitMind. All rights reserved. Built with ❤️ for athletes.</p>
+            </div>
+        </footer>
     {% endif %}
 </body>
 </html>
