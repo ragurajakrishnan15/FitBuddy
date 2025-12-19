@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Your existing styles plus these new ones */
+        .dashboard-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .app-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .app-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .app-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .launch-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .launch-btn:hover {
+            opacity: 0.9;
+        }
+
+        .user-actions {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    {% if logged_in %}
+        <!-- Dashboard content for logged-in users -->
+        <div class="dashboard-section">
+            <div class="welcome-section">
+                <h1>Welcome, {{ username }}!</h1>
+                <p>Choose your fitness companion</p>
+            </div>
+            
+            <div class="apps-grid">
+                <div class="app-card" onclick="launchApp('injury_risk')">
+                    <h3>🏥 Injury Risk Prediction</h3>
+                    <p>Analyze your workout patterns and predict potential injury risks</p>
+                    <button class="launch-btn">Launch App</button>
+                </div>
+                
+                <div class="app-card" onclick="launchApp('mind_muscle')">
+                    <h3>🧠 Mind Muscle Connection</h3>
+                    <p>Enhance your workout effectiveness through better mind-muscle connection</p>
+                    <button class="launch-btn">Launch App</button>
+                </div>
+                
+                <div class="app-card" onclick="launchApp('recovery_score')">
+                    <h3>💪 Recovery Readiness Score</h3>
+                    <p>Track your recovery and optimize your training schedule</p>
+                    <button class="launch-btn">Launch App</button>
+                </div>
+                
+                <div class="app-card" onclick="launchApp('emotional_eating')">
+                    <h3>🍎 Emotional Eating Companion</h3>
+                    <p>Get support and guidance for healthy eating habits</p>
+                    <button class="launch-btn">Launch App</button>
+                </div>
+                
+                <div class="app-card" onclick="launchApp('neuro_trainer')">
+                    <h3>🎯 NeuroResponse Trainer</h3>
+                    <p>Train your neural responses for better fitness outcomes</p>
+                    <button class="launch-btn">Launch App</button>
+                </div>
+            </div>
+            
+            <div class="user-actions">
+                <a href="{{ url_for('injury') }}" class="launch-btn">💬 Injury Prevention Chat</a>
+                <a href="{{ url_for('logout') }}" class="launch-btn logout-btn">Logout</a>
+            </div>
+        </div>
+
+        <script>
+            function launchApp(appName) {
+                // Show loading state
+                const cards = document.querySelectorAll('.app-card');
+                cards.forEach(card => card.style.opacity = '0.6');
+                
+                // Open in new tab with error handling
+                try {
+                    const newWindow = window.open(`/launch/${appName}`, '_blank');
+                    if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
+                        alert('Please allow pop-ups for this site to launch apps.');
+                    }
+                } catch (error) {
+                    console.error('Error launching app:', error);
+                    alert('Failed to launch app. Please try again.');
+                }
+                
+                // Reset opacity
+                setTimeout(() => {
+                    cards.forEach(card => card.style.opacity = '1');
+                }, 1000);
+            }
+        </script>
+    {% else %}
+        <!-- Your existing landing page content for non-logged-in users -->
+        <div class="container">
+            <h1>Welcome to Fitness App</h1>
+            <p>Your personal fitness companion</p>
+            
+            <div class="auth-buttons">
+                <a href="{{ url_for('login') }}" class="btn">Login</a>
+                <a href="{{ url_for('register') }}" class="btn">Register</a>
+            </div>
+            
+            <!-- Add your existing landing page content here -->
+        </div>
+    {% endif %}
+</body>
+</html>
